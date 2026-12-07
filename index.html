@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Swala Strides Adventures | Fomu ya Taarifa za Biashara</title>
+<style>
+:root{--ink:#1C1C1C;--muted:#5F5F5F;--line:#CFCFCF;--soft:#F4F4F2;--focus:#1F5FBF;--err:#B3261E}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#FFFFFF;line-height:1.55;font-size:16px}
+h1,h2,h3{margin:0;font-weight:700;line-height:1.25}
+a{color:var(--ink)}
+.top{border-bottom:1px solid var(--line)}
+.top-in{max-width:760px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:17px}
+.lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.lang button{min-height:40px;padding:0 14px;border:0;background:#fff;color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.progress{max-width:760px;margin:0 auto;padding:16px 20px 0}
+.bar{height:4px;background:#E6E6E6}
+.bar i{display:block;height:100%;background:var(--ink);transition:width .3s}
+.steplbl{font-size:14px;color:var(--muted);margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+main{max-width:760px;margin:0 auto;padding:24px 20px 120px}
+.card>h2{font-size:26px;margin-bottom:6px}
+.lead{color:var(--muted);margin:0 0 20px}
+.q{padding:22px 0;border-top:1px solid #E6E6E6}
+.qt{font-weight:600;margin-bottom:4px;display:block}
+.qt .num{margin-right:6px}
+.req{color:var(--err)}
+.help{font-size:15px;color:var(--muted);margin:0 0 10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2px 16px;margin-top:6px}
+.opt{display:flex;align-items:flex-start;gap:10px;min-height:44px;padding:10px 4px;cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--ink);margin:2px 0 0;flex-shrink:0}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #9A9A9A;border-radius:4px;font:inherit;color:var(--ink);background:#fff}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 16px;margin-top:8px}
+.fld label{display:block;font-size:15px;margin-bottom:4px}
+.more{margin-top:10px}
+.more summary{cursor:pointer;font-size:15px;text-decoration:underline;min-height:36px;display:inline-flex;align-items:center}
+.more textarea{margin-top:6px;min-height:70px}
+.other{margin-top:8px}
+.err{color:var(--err);font-size:15px;margin-top:6px}
+.box{background:var(--soft);border-radius:6px;padding:18px;margin:6px 0}
+.box h3{font-size:18px;margin-bottom:6px}
+.dl{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:4px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;margin-top:12px}
+.veh{border:1px solid var(--line);border-radius:6px;padding:16px;margin-top:12px}
+.veh-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.veh-h h3{font-size:17px}
+.btn{min-height:46px;padding:0 20px;border-radius:4px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.btn.pri,.btn.dark{background:var(--ink);color:#fff}
+.btn.ghost{border-color:transparent;color:var(--err);min-height:40px;padding:0 8px;text-decoration:underline}
+.btn:disabled{opacity:.6}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line)}
+.nav-in{max-width:760px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.saved{font-size:13px;color:var(--muted);text-align:center}
+.margin{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:6px}
+.margin input[type=range]{flex:1 1 220px;accent-color:var(--ink);height:32px}
+.margin output{font-weight:700;font-size:26px;min-width:70px}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin-top:12px}
+.ex div{background:#fff;border:1px solid #E0E0E0;border-radius:4px;padding:10px 12px}
+.ex small{display:block;color:var(--muted);font-size:13px}
+.ex b{font-size:20px}
+.rev dl{margin:0}
+.rev dt{font-size:14px;color:var(--muted);margin-top:12px}
+.rev dd{margin:2px 0 0;white-space:pre-line;word-break:break-word}
+.rev h3{font-size:18px;margin-top:24px;padding-top:16px;border-top:1px solid #E6E6E6;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rev h3 button{font:inherit;font-size:15px;background:none;border:0;text-decoration:underline;cursor:pointer;min-height:40px}
+.done{padding:32px 0}
+.intro-list{margin:16px 0 0;padding-left:20px}
+.intro-list li{margin:6px 0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (max-width:560px){.card>h2{font-size:22px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">Swala Strides Adventures</div>
+    <div class="lang" role="group" aria-label="Lugha / Language">
+      <button type="button" data-lang="sw" aria-pressed="true">Kiswahili</button>
+      <button type="button" data-lang="en" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+<div class="progress" id="progress" hidden>
+  <div class="bar"><i id="barfill" style="width:0"></i></div>
+  <div class="steplbl"><span id="steptxt"></span><span id="steptitle"></span></div>
+</div>
+<main id="app" aria-live="polite"></main>
+<div class="hp" aria-hidden="true"><label>Website <input type="text" id="hp" tabindex="-1" autocomplete="off"></label></div>
+<nav class="nav" id="nav" hidden>
+  <div class="nav-in">
+    <button type="button" class="btn" id="back"></button>
+    <span class="saved" id="saved"></span>
+    <button type="button" class="btn pri" id="next"></button>
+  </div>
+</nav>
+
+<script>
+/* ===== Mipangilio / Settings ===== */
+// Supabase Edge Function inayopokea majibu
+const ENDPOINT = "https://szojkyijrwjpgvqvduff.supabase.co/functions/v1/submit-intake";
+// Faili la Mwongozo wa Bei liwe kwenye folda moja na index.html
+const GUIDE_URL = "mwongozo-wa-bei-swala-strides.xlsx";
+// Mfano wa kikokotoo: Serengeti Classic, gharama kwa mtu bila faida (kutoka Mwongozo wa Bei)
+const EXAMPLES = [
+  { name: "Serengeti Classic", days: { sw: "siku 5", en: "5 days" }, cost: 2235 },
+  { name: "Kilimanjaro Machame", days: { sw: "siku 7", en: "7 days" }, cost: 2006 },
+  { name: "Tarangire & Crater", days: { sw: "siku 3", en: "3 days" }, cost: 1186 }
+];
+const STORE = "swala-form-v1";
+
+/* ===== Maandishi ya jumla / UI text ===== */
+const T = {
+  sw: {
+    start: "Anza kujaza", back: "Rudi", next: "Endelea", review: "Pitia majibu", send: "Tuma majibu", sending: "Inatuma…",
+    step: (a, b) => `Hatua ${a} kati ya ${b}`, saved: "Majibu yamehifadhiwa kwenye kifaa hiki", more: "Ongeza maelezo (hiari)",
+    other: "Mengineyo (eleza)", required: "Tafadhali jaza sehemu hii.", emailBad: "Andika email sahihi.",
+    edit: "Badilisha", empty: "Hakuna jibu", confirm: "Nathibitisha kuwa taarifa hizi ni sahihi na zinaweza kutumika kuandaa tovuti na packages.",
+    confirmNeed: "Tafadhali thibitisha kabla ya kutuma.",
+    doneT: "Asante! Majibu yamepokelewa.", doneP: "Tutapitia taarifa zako na kukutumia rasimu ya packages na bei kwa ajili ya kuidhinisha.",
+    failT: "Majibu hayakutumwa.", failP: "Angalia mtandao kisha jaribu tena. Majibu yako bado yamehifadhiwa kwenye kifaa hiki.",
+    copy: "Nakili majibu", copied: "Yamenakiliwa. Yatume kwa WhatsApp au email.", retry: "Jaribu tena",
+    noEndpoint: "Fomu bado haijaunganishwa na mahali pa kupokea majibu. Mjulishe aliyekutumia link hii.",
+    addVeh: "Ongeza gari jingine", veh: "Gari", remove: "Ondoa", reviewT: "Pitia majibu yako", reviewP: "Hakikisha kila kitu ni sahihi. Unaweza kurudi kubadilisha sehemu yoyote.",
+    yes: "Ndiyo", no: "Hapana", sel: "Chagua…"
+  },
+  en: {
+    start: "Start the form", back: "Back", next: "Continue", review: "Review answers", send: "Send answers", sending: "Sending…",
+    step: (a, b) => `Step ${a} of ${b}`, saved: "Answers saved on this device", more: "Add more detail (optional)",
+    other: "Other (please describe)", required: "Please fill this in.", emailBad: "Enter a valid email.",
+    edit: "Edit", empty: "Hakuna jibu", confirm: "I confirm this information is accurate and may be used to prepare the website and packages.",
+    confirmNeed: "Please confirm before sending.",
+    doneT: "Thank you! Your answers were received.", doneP: "We will review them and send you draft packages and prices for approval.",
+    failT: "Your answers were not sent.", failP: "Check your connection and try again. Your answers are still saved on this device.",
+    copy: "Copy answers", copied: "Copied. Send them by WhatsApp or email.", retry: "Try again",
+    noEndpoint: "This form is not yet connected to a place that receives answers. Please tell the person who sent you this link.",
+    addVeh: "Add another vehicle", veh: "Vehicle", remove: "Remove", reviewT: "Review your answers", reviewP: "Make sure everything is correct. You can go back and change any section.",
+    yes: "Yes", no: "No", sel: "Choose…"
+  }
+};
+const L = (o) => (typeof o === "string" ? o : o[lang]);
+const o2 = (sw, en) => ({ sw, en });
+
+/* ===== Maswali / Questions ===== */
+const STEPS = [
+  { id: "contact", title: o2("Mawasiliano ya kampuni", "Company contacts"),
+    lead: o2("Taarifa hizi zitaonekana kwenye tovuti ili wateja wawasiliane nanyi moja kwa moja.", "These details will appear on the website so customers can reach you directly."),
+    qs: [
+      { id: "c_phone", n: "", type: "tel", req: true, label: o2("Namba ya simu ya ofisi", "Office phone number"), ph: "+255 7xx xxx xxx" },
+      { id: "c_whatsapp", n: "", type: "tel", req: true, label: o2("Namba ya WhatsApp ya biashara", "Business WhatsApp number"), ph: "+255 7xx xxx xxx", help: o2("Wateja wengi wa nje huwasiliana kwa WhatsApp kwanza.", "Many overseas customers contact you on WhatsApp first.") },
+      { id: "c_email", n: "", type: "email", req: true, label: o2("Email ya biashara", "Business email"), ph: "info@…" },
+      { id: "c_address", n: "", type: "textarea", req: true, label: o2("Anwani ya ofisi (mahali halisi)", "Physical office address"), help: o2("Mtaa, jengo, mji. Itasaidia pia kuweka ramani ya Google kwenye tovuti.", "Street, building, town. This also lets us add a Google map to the website.") }
+    ] },
+  { id: "safari", title: o2("Safari za wanyama", "Wildlife safaris"),
+    lead: o2("Tunataka kujua huduma mnazotoa kweli, ili packages za tovuti ziendane na mnachoweza kukifanya.", "We want to know what you actually offer, so the website's packages match what you can deliver."),
+    qs: [
+      { id: "q7", n: "7", type: "check", other: true, label: o2("Mnafanya kazi kwenye maeneo (circuits) gani?", "Which tourism circuits do you operate in?"),
+        opts: [o2("Kaskazini (Serengeti, Ngorongoro, Tarangire, Manyara, Arusha)", "Northern Circuit (Serengeti, Ngorongoro, Tarangire, Manyara, Arusha)"), o2("Kusini (Mikumi, Nyerere, Ruaha, Udzungwa, Saadani)", "Southern Circuit (Mikumi, Nyerere, Ruaha, Udzungwa, Saadani)"), o2("Magharibi (Katavi, Mahale, Gombe, Rubondo)", "Western Circuit (Katavi, Mahale, Gombe, Rubondo)"), o2("Zanzibar na pwani", "Zanzibar & the coast")] },
+      { id: "q8", n: "8", type: "check", other: true, label: o2("Mnatoa aina gani za safari?", "What types of wildlife safari do you offer?"),
+        opts: [o2("Safari za siku moja", "Day trips"), o2("Siku 2 hadi 3", "2 to 3 day safaris"), o2("Siku 4 hadi 6", "4 to 6 day safaris"), o2("Siku 7 au zaidi", "7 days or longer"), o2("Safari binafsi (private)", "Private safaris"), o2("Safari za kikundi (group)", "Group safaris"), o2("Safari za familia", "Family safaris"), o2("Safari za fungate (honeymoon)", "Honeymoon safaris")] },
+      { id: "q10", n: "10", type: "check", other: true, label: o2("Mnapanga malazi ya aina gani?", "What types of accommodation do you arrange?"),
+        opts: [o2("Camping ya bei nafuu", "Budget camping"), o2("Kambi za umma (public campsites)", "Public campsites"), o2("Lodge za kiwango cha kati", "Mid-range lodges"), o2("Lodge za kifahari", "Luxury lodges"), o2("Tented camps", "Tented camps")] },
+      { id: "q11", n: "11", type: "radio", label: o2("Mnatoa dereva-mwongozaji (driver-guide) wa kitaalamu?", "Do you provide a professional safari guide or driver-guide?"),
+        opts: [o2("Ndiyo, wetu wenyewe", "Yes, our own"), o2("Hapana", "No"), o2("Kupitia washirika wa nje", "Through external partners")] },
+      { id: "q12", n: "12", type: "textarea", label: o2("Wateja wanaweza kufanya shughuli gani wakiwa safarini?", "What activities can customers experience on your safaris?"),
+        help: o2("Mfano: game drive, walking safari, boat safari, balloon, kutembelea vijiji vya Wamaasai, canoe, night drive.", "For example: game drives, walking safaris, boat safaris, balloon flights, Maasai village visits, canoeing, night drives.") }
+    ] },
+  { id: "mountain", title: o2("Kupanda milima", "Mountain climbing"),
+    lead: o2("Kampuni inapandisha njia zote za Kilimanjaro (Marangu, Machame, Lemosho, Rongai, Northern Circuit, Umbwe) pamoja na Mlima Meru. Maswali haya yanahusu huduma zinazoambatana nazo.", "The company runs every Kilimanjaro route (Marangu, Machame, Lemosho, Rongai, Northern Circuit, Umbwe) and Mount Meru. These questions cover the services that come with them."),
+    qs: [
+      { id: "q16", n: "16", type: "check", req: true, other: true, label: o2("Mipango gani ya malazi mlimani inapatikana?", "What accommodation arrangements are available on the mountain?"),
+        opts: [o2("Vibanda vya mlimani (huts)", "Mountain huts"), o2("Camping (hema)", "Camping")] },
+      { id: "q17", n: "17", type: "check", req: true, other: true, label: o2("Huduma gani za mlimani zimejumuishwa?", "Which mountain support services are included?"),
+        opts: [o2("Waongozaji wa mlima", "Mountain guides"), o2("Wapagazi (porters)", "Porters"), o2("Mpishi na chakula", "Cook / food team"), o2("Vifaa vya kambi", "Camping equipment"), o2("Usalama na uokoaji", "Safety and rescue arrangements"), o2("Usafiri wa uwanja wa ndege", "Airport transfers")] },
+      { id: "q18a", n: "18", type: "textarea", req: true, label: o2("Mpandaji anapaswa kuja na vifaa gani mwenyewe?", "What equipment should climbers bring themselves?"), help: o2("Mfano: viatu vya kupanda, koti la baridi, mfuko wa kulalia.", "For example: hiking boots, warm jacket, sleeping bag.") },
+      { id: "q18b", n: "", type: "textarea", label: o2("Vifaa gani kampuni inaweza kutoa au kukodisha?", "What equipment can the company provide or rent out?") }
+    ] },
+  { id: "cars", title: o2("Magari na ukodishaji", "Vehicles and car rental"),
+    lead: o2("Orodhesha kila gari peke yake. Taarifa hizi zitatumika kwenye ukurasa wa kukodisha magari na kwenye bei za safari.", "List each vehicle separately. We will use this on the car-rental page and in safari pricing."),
+    qs: [
+      { id: "q19", n: "19", type: "vehicles", label: o2("Magari mnayomiliki au mnayoweza kuyapata kwa uhakika", "Vehicles you own or have confirmed access to") },
+      { id: "q20", n: "20", type: "check", req: true, other: true, label: o2("Mnatoa njia gani za kukodisha?", "Which rental options do you offer?"),
+        opts: [o2("Kujiendesha mwenyewe (self-drive)", "Self-drive"), o2("Gari na dereva", "Vehicle with driver"), o2("Gari na dereva-mwongozaji", "Vehicle with driver-guide"), o2("Usafiri wa uwanja wa ndege", "Airport transfer"), o2("Ukodishaji wa muda mrefu", "Long-term rental")] },
+      { id: "q21", n: "21", type: "textarea", label: o2("Magari ya kukodisha yanaweza kutumika maeneo gani?", "Where can customers use rented vehicles?"), help: o2("Mfano: Arusha mjini tu, hifadhi za kaskazini, Tanzania nzima, nje ya nchi.", "For example: Arusha town only, northern parks, all of Tanzania, cross-border.") },
+      { id: "q22", n: "22", type: "check", other: true, label: o2("Kipi kimejumuishwa kwenye huduma ya kukodisha?", "What is included in the rental service?"),
+        opts: [o2("Mafuta", "Fuel"), o2("Dereva", "Driver"), o2("Bima", "Insurance"), o2("Matengenezo", "Maintenance"), o2("Kilomita bila kikomo / zilizowekwa", "Mileage allowance")] }
+    ] },
+  { id: "custom", title: o2("Safari maalum", "Custom tours"),
+    lead: o2("Wateja wengi wanapenda kubadilisha siku au maeneo. Hili linaamua kama tovuti iwe na fomu ya \"Panga safari yako\".", "Many customers like to change days or places. This decides whether the website gets a \"Plan your own trip\" form."),
+    qs: [
+      { id: "q24", n: "24", type: "radio", req: true, label: o2("Wateja wanaweza kuomba safari tofauti na packages zilizo kwenye tovuti?", "Can customers request tours different from the packages on the website?"),
+        opts: [o2("Ndiyo", "Yes"), o2("Hapana", "No")] }
+    ] },
+  { id: "costs", title: o2("Gharama na faida", "Costs and profit"),
+    lead: o2("Hapa ndipo bei za tovuti zinapojengwa. Andika gharama zako halisi; kama huna uhakika, andika makadirio na useme ni makadirio.", "This is where the website's prices are built. Enter your real costs; if you are not sure, give an estimate and say so."),
+    guide: true,
+    qs: [
+      { id: "cur", n: "", type: "radio", label: o2("Gharama utakazoandika ziko kwa sarafu gani?", "Which currency are the costs below in?"), opts: [o2("USD", "USD"), o2("TZS", "TZS")] },
+      { id: "q28", n: "28", type: "fields", label: o2("Gharama za kuendesha safari", "Wildlife safari operating costs"),
+        fields: [["veh_day", o2("Gari kwa siku", "Vehicle per day")], ["fuel_day", o2("Mafuta kwa siku (makadirio)", "Fuel per day (estimate)")], ["guide_day", o2("Dereva-mwongozaji kwa siku", "Driver-guide per day")], ["acc_night", o2("Malazi kwa mtu kwa usiku", "Accommodation per person per night")], ["meals", o2("Chakula (kwa mtu kwa siku)", "Meals (per person per day)")], ["parks", o2("Ada za hifadhi (acha wazi, tumeziweka)", "Park fees (leave blank, already included)")], ["other", o2("Gharama nyingine", "Other costs")]] },
+      { id: "q29", n: "29", type: "fields", label: o2("Gharama za kupanda Kilimanjaro", "Kilimanjaro operating costs"),
+        fields: [["parks", o2("Ada za hifadhi (acha wazi, tumeziweka)", "Park fees (leave blank, already included)")], ["huts", o2("Camping au vibanda", "Camping or hut charges")], ["guide", o2("Mwongozaji wa mlima (kwa siku)", "Mountain guide (per day)")], ["porter", o2("Mpagazi (kwa siku)", "Porter (per day)")], ["cook", o2("Mpishi na chakula (kwa siku)", "Cook and food (per day)")], ["equip", o2("Vifaa", "Equipment")], ["transfer", o2("Usafiri", "Transfers")], ["other", o2("Gharama nyingine", "Other costs")]] },
+      { id: "q30", n: "30", type: "fields", label: o2("Gharama za kukodisha gari", "Car rental operating costs"),
+        fields: [["op_day", o2("Gharama ya gari kwa siku", "Vehicle operating cost per day")], ["fuel", o2("Mafuta", "Fuel")], ["driver", o2("Dereva (inapohitajika)", "Driver (where applicable)")], ["ins", o2("Bima na matengenezo", "Insurance and maintenance")], ["other", o2("Gharama nyingine", "Other costs")]] },
+      { id: "q31", n: "31", type: "check", other: true, label: o2("Mnapokea malipo kwa sarafu gani?", "Which currencies do you accept?"), opts: [o2("USD", "USD"), o2("TZS", "TZS"), o2("EUR", "EUR")] },
+      { id: "q32", n: "32", type: "radio", label: o2("Mna nukuu za wasambazaji, mikataba au karatasi za gharama zinazoweza kusaidia kupanga bei?", "Do you have supplier quotations, contracts or cost sheets that can help with pricing?"),
+        help: o2("Kama ndiyo, tutumie nakala kupitia WhatsApp au email baada ya kutuma fomu hii.", "If yes, send us copies by WhatsApp or email after submitting this form."), opts: [o2("Ndiyo", "Yes"), o2("Hapana", "No")] },
+      { id: "q33", n: "33", type: "radio", label: o2("Bei za packages zionyeshwe vipi?", "How should package prices be shown?"),
+        opts: [o2("Kwa mtu, wakishirikiana (per person sharing)", "Per person sharing"), o2("Kwa mtu, safari binafsi", "Per person, private tour"), o2("Kwa kikundi", "Per group"), o2("Kwa gari", "Per vehicle"), o2("Mchanganyiko kulingana na huduma", "A combination depending on the service")] },
+      { id: "q34", n: "34", type: "margin", label: o2("Unataka faida ya asilimia ngapi?", "What profit margin do you want?"),
+        help: o2("Hii ni uamuzi wako. Badala ya sisi kukupangia, chagua asilimia unayoona inafaa biashara yako, na uone mara moja jinsi bei zinavyobadilika.", "This is your decision. Instead of us choosing for you, pick the margin that suits your business and see straight away how prices change.") }
+    ] },
+  { id: "booking", title: o2("Booking na malipo", "Bookings and payments"),
+    lead: o2("Haya yataandikwa kwenye ukurasa wa \"Jinsi ya kubook\" na kwenye majibu ya maombi ya wateja.", "These go on the \"How to book\" page and into replies to customer requests."),
+    qs: [
+      { id: "q37", n: "37", type: "check", req: true, other: true, label: o2("Mnapokea malipo kwa njia gani?", "Which payment methods do you accept?"),
+        opts: [o2("Uhamisho wa benki", "Bank transfer"), o2("M-Pesa / Mixx / Airtel Money", "Mobile money (M-Pesa, Mixx, Airtel Money)"), o2("Kadi (Visa / Mastercard)", "Card (Visa / Mastercard)"), o2("Fedha taslimu", "Cash"), o2("PayPal / Wise", "PayPal / Wise")] },
+      { id: "q39", n: "39", type: "radio", req: true, label: o2("Kwa kawaida mnajibu ombi la booking ndani ya muda gani?", "How quickly do you normally reply to a booking request?"),
+        opts: [o2("Ndani ya saa 1", "Within 1 hour"), o2("Siku hiyohiyo", "The same day"), o2("Ndani ya saa 24", "Within 24 hours"), o2("Ndani ya saa 48", "Within 48 hours")] },
+      { id: "q40", n: "40", type: "radio", req: true, label: o2("Mnathibitisha gari, malazi na nafasi ya safari kabla ya kukubali booking?", "Do you manually confirm vehicle, accommodation and tour availability before accepting a booking?"),
+        opts: [o2("Ndiyo", "Yes"), o2("Hapana", "No")] }
+    ] }
+];
+
+/* ===== Hali / State ===== */
+let lang = "sw", step = -1, A = { vehicles: [{}] }, confirmOk = false;
+try { const s = JSON.parse(localStorage.getItem(STORE) || "null"); if (s) { A = s.A || A; lang = s.lang || lang; } } catch (e) {}
+if (!Array.isArray(A.vehicles) || !A.vehicles.length) A.vehicles = [{}];
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ A, lang })); $("#saved").textContent = T[lang].saved; } catch (e) {} };
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, kids = []) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === "text") n.textContent = v; else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else if (v !== false && v != null) n.setAttribute(k, v === true ? "" : v); } [].concat(kids).forEach((c) => c && n.append(c)); return n; };
+
+/* ===== Kuchora / Render ===== */
+function qHead(q) {
+  const t = el("span", { class: "qt", id: "l_" + q.id });
+  if (q.n) t.append(el("span", { class: "num", text: q.n + "." }));
+  t.append(document.createTextNode(L(q.label) + " "));
+  if (q.req) t.append(el("span", { class: "req", "aria-hidden": "true", text: "*" }));
+  return t;
+}
+function moreBox(q) {
+  const key = q.id + "_note";
+  const d = el("details", { class: "more" }); if (A[key]) d.open = true;
+  d.append(el("summary", { text: T[lang].more }));
+  const ta = el("textarea", { "aria-label": T[lang].more + ": " + L(q.label), rows: "2" }); ta.value = A[key] || "";
+  ta.addEventListener("input", () => { A[key] = ta.value; save(); });
+  d.append(ta); return d;
+}
+function renderQ(q) {
+  const w = el("div", { class: "q", id: "q_" + q.id });
+  if (["check", "radio", "vehicles", "fields", "margin"].includes(q.type)) w.setAttribute("role", "group"), w.setAttribute("aria-labelledby", "l_" + q.id);
+  w.append(qHead(q));
+  if (q.help) w.append(el("p", { class: "help", text: L(q.help) }));
+  if (["text", "tel", "email"].includes(q.type)) {
+    const i = el("input", { type: q.type, id: "i_" + q.id, "aria-labelledby": "l_" + q.id, placeholder: q.ph || "", autocomplete: q.type === "email" ? "email" : q.type === "tel" ? "tel" : "off" });
+    i.value = A[q.id] || ""; i.addEventListener("input", () => { A[q.id] = i.value; save(); }); w.append(i);
+  } else if (q.type === "textarea") {
+    const i = el("textarea", { id: "i_" + q.id, "aria-labelledby": "l_" + q.id }); i.value = A[q.id] || "";
+    i.addEventListener("input", () => { A[q.id] = i.value; save(); }); w.append(i);
+  } else if (q.type === "check" || q.type === "radio") {
+    const box = el("div", { class: "opts" });
+    q.opts.forEach((op, k) => {
+      const val = op.en;
+      const inp = el("input", { type: q.type === "check" ? "checkbox" : "radio", name: q.id, value: val });
+      inp.checked = q.type === "check" ? (A[q.id] || []).includes(val) : A[q.id] === val;
+      inp.addEventListener("change", () => {
+        if (q.type === "check") { const s = new Set(A[q.id] || []); inp.checked ? s.add(val) : s.delete(val); A[q.id] = [...s]; }
+        else A[q.id] = val;
+        save();
+      });
+      box.append(el("label", { class: "opt" }, [inp, el("span", { text: L(op) })]));
+    });
+    w.append(box);
+    if (q.other) {
+      const i = el("input", { type: "text", class: "other", placeholder: T[lang].other, "aria-label": T[lang].other + ": " + L(q.label) });
+      i.value = A[q.id + "_other"] || ""; i.addEventListener("input", () => { A[q.id + "_other"] = i.value; save(); }); w.append(i);
+    }
+  } else if (q.type === "fields") {
+    const g = el("div", { class: "grid2" }); const obj = A[q.id] || (A[q.id] = {});
+    q.fields.forEach(([k, lab]) => {
+      const id = `f_${q.id}_${k}`; const i = el("input", { type: "text", inputmode: "decimal", id }); i.value = obj[k] || "";
+      i.addEventListener("input", () => { obj[k] = i.value; save(); });
+      g.append(el("div", { class: "fld" }, [el("label", { for: id, text: L(lab) }), i]));
+    });
+    w.append(g);
+  } else if (q.type === "vehicles") {
+    const list = el("div");
+    A.vehicles.forEach((v, idx) => list.append(vehicleCard(v, idx)));
+    w.append(list, el("button", { type: "button", class: "btn", style: "margin-top:12px", onclick: () => { A.vehicles.push({}); save(); render(); setTimeout(() => { const all = document.querySelectorAll(".veh"); all[all.length - 1]?.querySelector("input")?.focus(); }, 0); } }, [document.createTextNode(T[lang].addVeh)]));
+  } else if (q.type === "margin") {
+    w.append(marginBlock());
+  }
+  if (q.type !== "vehicles") w.append(moreBox(q));
+  w.append(el("div", { class: "err", id: "e_" + q.id, hidden: true }));
+  return w;
+}
+function vehicleCard(v, idx) {
+  const F = [["model", o2("Aina na modeli", "Make and model"), "text", "Toyota Land Cruiser 79"], ["year", o2("Mwaka", "Year"), "text", "2019"], ["seats", o2("Idadi ya abiria", "Passenger capacity"), "text", "7"], ["trans", o2("Gia", "Transmission"), "select", [o2("Manual", "Manual"), o2("Automatic", "Automatic")]], ["x4", o2("4WD / 4x4", "4WD / 4x4"), "select", [o2("Ndiyo", "Yes"), o2("Hapana", "No")]], ["luggage", o2("Nafasi ya mizigo", "Luggage capacity"), "text", ""], ["features", o2("Sifa kuu", "Main features"), "text", o2("Paa linalofunguka, friji, chaja…", "Pop-up roof, fridge, chargers…")]];
+  const c = el("div", { class: "veh" });
+  const h = el("div", { class: "veh-h" }, [el("h3", { text: `${T[lang].veh} ${idx + 1}` })]);
+  if (A.vehicles.length > 1) h.append(el("button", { type: "button", class: "btn ghost", onclick: () => { A.vehicles.splice(idx, 1); save(); render(); } }, [document.createTextNode(T[lang].remove)]));
+  c.append(h);
+  const g = el("div", { class: "grid2" });
+  F.forEach(([k, lab, type, ph]) => {
+    const id = `v_${idx}_${k}`; let i;
+    if (type === "select") { i = el("select", { id }); i.append(el("option", { value: "", text: T[lang].sel })); ph.forEach((op) => { const o = el("option", { value: op.en, text: L(op) }); if (v[k] === op.en) o.selected = true; i.append(o); }); i.addEventListener("change", () => { v[k] = i.value; save(); }); }
+    else { i = el("input", { type: "text", id, placeholder: L(ph) }); i.value = v[k] || ""; i.addEventListener("input", () => { v[k] = i.value; save(); }); }
+    g.append(el("div", { class: "fld" }, [el("label", { for: id, text: L(lab) }), i]));
+  });
+  c.append(g); return c;
+}
+function marginBlock() {
+  const wrap = el("div", { class: "box" });
+  const val = A.q34 ?? 25;
+  const out = el("output", { id: "m_out", text: val + "%" });
+  const r = el("input", { type: "range", min: "0", max: "60", step: "1", value: String(val), "aria-label": L(o2("Asilimia ya faida", "Profit margin")) });
+  const ex = el("div", { class: "ex" });
+  const draw = (m) => {
+    out.textContent = m + "%"; ex.textContent = "";
+    EXAMPLES.forEach((e) => {
+      const price = Math.round(e.cost * (1 + m / 100) / 10) * 10;
+      ex.append(el("div", {}, [el("small", { text: `${e.name}, ${L(e.days)}` }), el("b", { text: "US$" + price.toLocaleString("en-US") }), el("small", { text: L(o2("gharama US$", "cost US$")) + e.cost.toLocaleString("en-US") + " + " + L(o2("faida US$", "profit US$")) + Math.round(e.cost * m / 100).toLocaleString("en-US") })]));
+    });
+  };
+  r.addEventListener("input", () => { A.q34 = Number(r.value); A.q34_unsure = false; unsure.checked = false; draw(A.q34); save(); });
+  const unsure = el("input", { type: "checkbox" }); unsure.checked = !!A.q34_unsure;
+  unsure.addEventListener("change", () => { A.q34_unsure = unsure.checked; save(); });
+  draw(val);
+  wrap.append(el("div", { class: "margin" }, [r, out]), ex,
+    el("p", { class: "help", style: "margin:12px 0 0", text: L(o2("Bei kwa mtu, wageni 2, malazi ya lodge. Makadirio ya gharama yanatoka kwenye Mwongozo wa Bei hapo juu.", "Price per person, 2 travellers, lodge stays. Cost estimates come from the Price Guide above.")) }),
+    el("label", { class: "opt", style: "margin-top:10px;max-width:460px" }, [unsure, el("span", { text: L(o2("Sijaamua bado, tujadiliane", "Not decided yet, let's discuss")) })]));
+  return wrap;
+}
+function guideBox() {
+  return el("div", { class: "box" }, [
+    el("h3", { text: L(o2("Kwanza: pakua Mwongozo wa Bei", "First: download the Price Guide")) }),
+    el("p", { class: "help", style: "margin:0", text: L(o2("Faili hili linaonyesha gharama ya makadirio ya kila package kwa mtu, bila faida, na bei ya kuuza kwa faida ya 15%, 20%, 25% na 30%. Badilisha seli za njano ndani yake (gari, malazi, faida yako) na bei zote zitajihesabu zenyewe.", "It shows each package's estimated cost per person without profit, and the selling price at 15%, 20%, 25% and 30% margin. Change the yellow cells inside (vehicle, stays, your margin) and every price updates.")) }),
+    el("a", { class: "dl", href: GUIDE_URL, download: "Mwongozo-wa-Bei-Swala-Strides.xlsx" }, [
+      document.createTextNode(L(o2("Pakua Mwongozo wa Bei (Excel)", "Download the Price Guide (Excel)")))])
+  ]);
+}
+function intro() {
+  const c = el("section", { class: "card" });
+  c.append(
+    el("h2", { text: L(o2("Tusaidie kujenga tovuti inayoakisi biashara yako halisi", "Help us build a website that reflects your real business")) }),
+    el("p", { class: "lead", style: "margin-top:10px", text: L(o2("Taarifa utakazojaza hapa ni muhimu sana. Zitatuwezesha kujenga tovuti, packages na bei kwa ubora, kwa sababu tutajua hasa unachohitaji na huduma unazotoa kweli, si makisio yetu.", "The information you give here matters. It lets us build the website, packages and prices properly, because we will know exactly what you need and what you really offer, not our guesses.")) }),
+    el("div", { class: "box" }, [
+      el("h3", { text: L(o2("Kuhusu bei na faida", "About prices and profit")) }),
+      el("p", { class: "help", style: "margin:0", text: L(o2("Tumeamua kukuachia uamuzi wa faida. Tukikupangia sisi, huenda ungependa faida kubwa au ndogo kuliko tuliyochagua. Ndani ya fomu utapakua Mwongozo wa Bei wenye makadirio ya gharama ya kila package, kisha utachagua asilimia ya faida unayotaka na kuona bei papo hapo.", "We are leaving the profit decision to you. If we chose it, you might want more or less than we picked. Inside the form you can download a Price Guide with the estimated cost of every package, then choose your margin and see the prices straight away.")) })
+    ]),
+    el("ul", { class: "intro-list" }, [
+      el("li", { text: L(o2("Sehemu 7, takriban dakika 15 hadi 20", "7 short sections, about 15 to 20 minutes")) }),
+      el("li", { text: L(o2("Majibu yanahifadhiwa kwenye kifaa chako unapoendelea, kwa hiyo unaweza kuendelea baadaye.", "Your answers are saved on this device as you go, so you can come back later.")) }),
+      el("li", { text: L(o2("Huna jibu? Acha wazi au andika \"Itathibitishwa baadaye\".", "No answer yet? Leave it blank or write \"To be confirmed\".")) })
+    ]),
+    el("div", { style: "margin-top:22px" }, [el("button", { type: "button", class: "btn pri", onclick: () => go(0) }, [document.createTextNode(T[lang].start)])])
+  );
+  return c;
+}
+function fmtAns(q) {
+  const t = T[lang]; const parts = [];
+  if (q.type === "check") { const v = (A[q.id] || []).map((en) => L(q.opts.find((o) => o.en === en) || en)); if (A[q.id + "_other"]) v.push(A[q.id + "_other"]); parts.push(v.join(", ")); }
+  else if (q.type === "radio") { const o = q.opts.find((x) => x.en === A[q.id]); parts.push(o ? L(o) : ""); }
+  else if (q.type === "fields") { const obj = A[q.id] || {}; parts.push(q.fields.filter(([k]) => obj[k]).map(([k, lab]) => `${L(lab)}: ${obj[k]}`).join("\n")); }
+  else if (q.type === "vehicles") { parts.push(A.vehicles.map((v, i) => `${t.veh} ${i + 1}: ` + ["model", "year", "seats", "trans", "x4", "luggage", "features"].map((k) => v[k]).filter(Boolean).join(", ")).join("\n")); }
+  else if (q.type === "margin") { parts.push(A.q34_unsure ? L(o2("Sijaamua bado", "Not decided yet")) : (A.q34 ?? 25) + "%"); }
+  else parts.push(A[q.id] || "");
+  if (A[q.id + "_note"]) parts.push(L(o2("Maelezo: ", "Notes: ")) + A[q.id + "_note"]);
+  return parts.filter(Boolean).join("\n") || t.empty;
+}
+function review() {
+  const t = T[lang]; const c = el("section", { class: "card rev" });
+  c.append(el("h2", { text: t.reviewT }), el("p", { class: "lead", text: t.reviewP }));
+  STEPS.forEach((s, i) => {
+    c.append(el("h3", {}, [document.createTextNode(L(s.title)), el("button", { type: "button", onclick: () => go(i) }, [document.createTextNode(t.edit)])]));
+    const dl = el("dl");
+    s.qs.forEach((q) => dl.append(el("dt", { text: (q.n ? q.n + ". " : "") + L(q.label) }), el("dd", { text: fmtAns(q) })));
+    c.append(dl);
+  });
+  const cb = el("input", { type: "checkbox", id: "confirm" }); cb.checked = confirmOk; cb.addEventListener("change", () => { confirmOk = cb.checked; });
+  c.append(el("label", { class: "opt", style: "margin-top:24px" }, [cb, el("span", { text: t.confirm })]), el("div", { class: "err", id: "e_confirm", hidden: true }));
+  return c;
+}
+function render() {
+  const app = $("#app"); app.textContent = "";
+  document.documentElement.lang = lang;
+  document.querySelectorAll(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+  const total = STEPS.length;
+  $("#progress").hidden = step < 0 || step > total; $("#nav").hidden = step < 0 || step > total;
+  if (step < 0) { app.append(intro()); return; }
+  if (step > total) return;
+  $("#barfill").style.width = Math.round(((step + 1) / (total + 1)) * 100) + "%";
+  $("#steptxt").textContent = T[lang].step(Math.min(step + 1, total), total);
+  $("#steptitle").textContent = step < total ? L(STEPS[step].title) : T[lang].reviewT;
+  $("#back").textContent = T[lang].back;
+  $("#next").textContent = step < total - 1 ? T[lang].next : step === total - 1 ? T[lang].review : T[lang].send;
+  $("#next").className = step === total ? "btn dark" : "btn pri";
+  if (step === total) { app.append(review()); return; }
+  const s = STEPS[step]; const c = el("section", { class: "card" });
+  c.append(el("h2", { text: L(s.title) }), el("p", { class: "lead", text: L(s.lead) }));
+  if (s.guide) c.append(guideBox());
+  s.qs.forEach((q) => c.append(renderQ(q)));
+  app.append(c);
+}
+function validate() {
+  const s = STEPS[step]; let first = null;
+  s.qs.forEach((q) => {
+    const e = $("#e_" + q.id); if (!e) return; e.hidden = true;
+    let bad = "";
+    if (q.req) {
+      const v = A[q.id];
+      const empty = q.type === "check" ? !((v || []).length || A[q.id + "_other"]) : !String(v || "").trim();
+      if (empty) bad = T[lang].required;
+    }
+    if (!bad && q.type === "email" && A[q.id] && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(A[q.id].trim())) bad = T[lang].emailBad;
+    if (bad) { e.textContent = bad; e.hidden = false; if (!first) first = q.id; }
+  });
+  if (first) { const n = $("#q_" + first); n.scrollIntoView({ behavior: "smooth", block: "center" }); n.querySelector("input,textarea,select")?.focus({ preventScroll: true }); return false; }
+  return true;
+}
+function go(i) { step = i; render(); window.scrollTo({ top: 0 }); const h = $("#app h2"); if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); } }
+function payload() {
+  const out = { submittedAt: new Date().toISOString(), language: lang };
+  STEPS.forEach((s) => s.qs.forEach((q) => {
+    const key = (q.n ? "Q" + q.n + " " : "") + q.label.en;
+    if (q.type === "check") out[key] = [...(A[q.id] || []), ...(A[q.id + "_other"] ? ["Other: " + A[q.id + "_other"]] : [])].join("; ");
+    else if (q.type === "fields") { const obj = A[q.id] || {}; q.fields.forEach(([k, lab]) => { out[key + ": " + lab.en] = obj[k] || ""; }); }
+    else if (q.type === "vehicles") out[key] = A.vehicles.map((v, i) => `#${i + 1} ` + ["model", "year", "seats", "trans", "x4", "luggage", "features"].map((k) => v[k] || "").join(" | ")).join("\n");
+    else if (q.type === "margin") out[key] = A.q34_unsure ? "Not decided yet" : (A.q34 ?? 25) + "%";
+    else out[key] = A[q.id] || "";
+    if (A[q.id + "_note"]) out[key + ": notes"] = A[q.id + "_note"];
+  }));
+  return out;
+}
+function textDump() { return Object.entries(payload()).map(([k, v]) => `${k}: ${v}`).join("\n"); }
+async function submit() {
+  const t = T[lang]; const btn = $("#next");
+  if (!confirmOk) { const e = $("#e_confirm"); e.textContent = t.confirmNeed; e.hidden = false; $("#confirm").focus(); return; }
+  if (!ENDPOINT) { showResult(false, t.noEndpoint); return; }
+  btn.disabled = true; btn.textContent = t.sending;
+  try {
+    const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lang, answers: payload(), website: (document.getElementById("hp") || {}).value || "" }) });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || j.ok === false) throw new Error("bad");
+    try { localStorage.removeItem(STORE); } catch (e) {}
+    showResult(true);
+  } catch (e) { showResult(false); }
+  finally { btn.disabled = false; }
+}
+function showResult(ok, msg) {
+  const t = T[lang]; const app = $("#app"); app.textContent = "";
+  if (ok) { step = STEPS.length + 1; $("#nav").hidden = true; $("#progress").hidden = true; }
+  const c = el("section", { class: "card done" });
+  c.append(ok
+    ? el("div", {}, [el("h2", { text: t.doneT }), el("p", { class: "lead", style: "margin-top:10px", text: t.doneP })])
+    : el("div", {}, [el("h2", { text: t.failT }), el("p", { class: "lead", style: "margin-top:10px", text: msg || t.failP }),
+        el("div", { style: "display:flex;gap:10px;justify-content:center;flex-wrap:wrap" }, [
+          el("button", { type: "button", class: "btn pri", onclick: () => { confirmOk = true; submit(); } }, [document.createTextNode(t.retry)]),
+          el("button", { type: "button", class: "btn", onclick: async (ev) => { try { await navigator.clipboard.writeText(textDump()); ev.target.textContent = t.copied; } catch (e) {} } }, [document.createTextNode(t.copy)]),
+          el("button", { type: "button", class: "btn", onclick: () => go(STEPS.length) }, [document.createTextNode(t.back)])])]));
+  app.append(c);
+}
+
+/* ===== Matukio / Events ===== */
+document.querySelectorAll(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; save(); if (step <= STEPS.length) render(); }));
+$("#back").addEventListener("click", () => go(step - 1));
+$("#next").addEventListener("click", () => {
+  if (step < STEPS.length) { if (validate()) go(step + 1); }
+  else submit();
+});
+render();
+</script>
+</body>
+</html>
